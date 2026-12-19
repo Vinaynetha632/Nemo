@@ -7,9 +7,12 @@ const dataDir = process.env.DATA_DIR
   : path.join(__dirname, '../../data');
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 
-const db = new Database(path.join(dataDir, 'nemo.db'));
-db.pragma('journal_mode = WAL');
+const dbPath = path.join(dataDir, 'nemo.db');
+const db = new Database(dbPath);
+// DELETE is safer on ephemeral cloud filesystems than WAL
+db.pragma('journal_mode = DELETE');
 db.pragma('foreign_keys = ON');
+
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (
