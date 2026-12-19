@@ -1,9 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 
-// Android emulator → 10.0.2.2; iOS sim / web → localhost; physical device → set EXPO_PUBLIC_API_URL
+// Web (co-hosted on API): same-origin ''. Android emu: 10.0.2.2. Else localhost.
+// Override anytime with EXPO_PUBLIC_API_URL.
 const defaultHost =
-  Platform.OS === 'android' ? 'http://10.0.2.2:4000' : 'http://localhost:4000';
+  Platform.OS === 'web'
+    ? ''
+    : Platform.OS === 'android'
+      ? 'http://10.0.2.2:4000'
+      : 'http://localhost:4000';
 
 export const API_URL = process.env.EXPO_PUBLIC_API_URL || defaultHost;
 

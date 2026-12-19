@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
 const path = require('path');
+const fs = require('fs');
 
 require('./db/database');
 require('./db/seedDemo').seedDemoUser();
@@ -30,6 +31,25 @@ app.use('/api/finance', financeRoutes);
 app.use('/api/statements', statementRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/settings', settingsRoutes);
+
+// Host Expo web export (same origin → relative /api calls)
+const publicDir = path.join(__dirname, '../public');
+if (fs.existsSync(publicDir)) {
+  app.use(express.static(publicDir));
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    if (
+      req.path.startsWith('/api') ||
+      req.path.startsWith('/uploads') ||
+      req.path === '/health'
+    ) {
+      return next();
+    }
+    res.sendFile(path.join(publicDir, 'index.html'), (err) => {
+      if (err) next(err);
+    });
+  });
+}
 
 app.use((err, _req, res, _next) => {
   console.error(err);

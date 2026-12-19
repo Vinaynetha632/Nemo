@@ -9,9 +9,10 @@ node_modules/
 **/.env
 !**/.env.example
 
-# SQLite + uploads
+# SQLite + uploads + built web
 backend/data/
 backend/uploads/
+backend/public/
 *.db
 *.db-shm
 *.db-wal

@@ -62,3 +62,17 @@ password: nemo123
 - **Mobile:** Expo 58, Expo Router, Reanimated, Zustand
 - **Backend:** Express, better-sqlite3, JWT, multer, pdf-parse
 - **AI:** Profile-aware local advisor + optional OpenAI
+
+## Deploy (free — Render)
+
+One Docker service hosts **API + web app**.
+
+1. Push this repo to GitHub (already done if you followed earlier steps).
+2. Go to [https://dashboard.render.com](https://dashboard.render.com) → **New** → **Blueprint**.
+3. Connect `Vinaynetha632/Nemo` and apply `render.yaml`.
+4. Set optional `OPENAI_API_KEY` in the Render dashboard.
+5. Wait for the build (~5–10 min). Open the service URL.
+
+**Demo login:** `demo@nemo.app` / `nemo123`
+
+**Note:** Free instances sleep after idle (first request may take ~30s). SQLite on free tier resets if the instance is fully recycled unless you add a paid disk.
