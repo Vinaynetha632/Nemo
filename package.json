@@ -1,0 +1,9 @@
+{
+  "name": "nemo",
+  "private": true,
+  "scripts": {
+    "api": "npm run dev --prefix backend",
+    "mobile": "npm start --prefix mobile",
+    "dev": "npm run api"
+  }
+}

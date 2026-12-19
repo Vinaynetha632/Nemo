@@ -1,0 +1,46 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+**/.env
+!**/.env.example
+
+# SQLite + uploads
+backend/data/
+backend/uploads/
+*.db
+*.db-shm
+*.db-wal
+
+# Expo / mobile
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/expo-env.d.ts
+mobile/ios/
+mobile/android/
+.kotlin/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.metro-health-check*
+
+# logs / OS
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+*.pem
+*.tsbuildinfo
+
+# editor / local
+.claude/
+.cursor/
+.idea/
+.vscode/
